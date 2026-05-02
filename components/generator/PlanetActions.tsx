@@ -33,7 +33,7 @@ export function PlanetActions() {
   return (
     <section className="glass-panel rounded-[28px] p-4">
       <h2 className="font-[var(--font-display)] text-xl font-semibold text-white">
-        Mock controls
+        Planet evolution
       </h2>
       <div className="mt-3 grid grid-cols-2 gap-2">
         {actions.map(({ label, icon: Icon, action }) => (

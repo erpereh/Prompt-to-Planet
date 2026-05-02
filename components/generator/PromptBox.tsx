@@ -20,9 +20,9 @@ export function PromptBox() {
         </div>
         <div>
           <h2 className="font-[var(--font-display)] text-xl font-semibold text-white">
-            Generate locally
+            Generate with NVIDIA
           </h2>
-          <p className="text-sm text-slate-300">No API calls in this phase.</p>
+          <p className="text-sm text-slate-300">Server-side NIM with local fallback.</p>
         </div>
       </div>
 

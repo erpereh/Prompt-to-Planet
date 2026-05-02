@@ -2,15 +2,21 @@
 
 import { create } from "zustand";
 
-import { findPlanetBySeed, pickNextPlanet, pickPlanetForPrompt } from "@/lib/planet-presets";
+import { findPlanetBySeed } from "@/lib/planet-presets";
 import { samplePlanets } from "@/lib/sample-planets";
 import type { PlanetSpec } from "@/types/planet";
 
+type PlanetSource = "local" | "nvidia" | "fallback";
+type GenerateAction = "generate" | "remix" | "hostile" | "beautiful" | "future";
+
 interface PlanetStoreState {
-  readonly selectedPlanetSeed: string;
+  readonly currentPlanet: PlanetSpec;
   readonly prompt: string;
   readonly isGenerating: boolean;
-  readonly mockStatus: string;
+  readonly status: string;
+  readonly source: PlanetSource;
+  readonly warningMessage: string | null;
+  readonly errorMessage: string | null;
   readonly setPrompt: (prompt: string) => void;
   readonly selectPlanet: (seed: string) => void;
   readonly generatePlanet: () => Promise<void>;
@@ -22,66 +28,151 @@ interface PlanetStoreState {
   readonly savePlanet: () => void;
 }
 
+interface GeneratePlanetApiResponse {
+  readonly planet?: PlanetSpec;
+  readonly source?: "nvidia" | "fallback";
+  readonly warning?: string;
+  readonly error?: string;
+}
+
 function chooseRandomPlanet(): PlanetSpec {
   const index = Math.floor(Math.random() * samplePlanets.length);
   return samplePlanets[index] ?? samplePlanets[0];
 }
 
+async function requestGeneratedPlanet(
+  payload:
+    | { readonly action: "generate"; readonly prompt: string }
+    | {
+        readonly action: Exclude<GenerateAction, "generate">;
+        readonly prompt?: string;
+        readonly currentSpec: PlanetSpec;
+      }
+): Promise<GeneratePlanetApiResponse> {
+  const response = await fetch("/api/generate-planet", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(payload)
+  });
+
+  const data = (await response.json()) as GeneratePlanetApiResponse;
+
+  if (!response.ok || data.error) {
+    throw new Error(data.error ?? "Planet generation failed.");
+  }
+
+  return data;
+}
+
+async function runPlanetRequest(
+  set: (partial: Partial<PlanetStoreState>) => void,
+  request: () => Promise<GeneratePlanetApiResponse>
+): Promise<void> {
+  set({
+    isGenerating: true,
+    status: "Contacting NVIDIA NIM",
+    warningMessage: null,
+    errorMessage: null
+  });
+
+  try {
+    const data = await request();
+
+    if (!data.planet || !data.source) {
+      throw new Error("Generation response did not include a planet.");
+    }
+
+    set({
+      currentPlanet: data.planet,
+      source: data.source,
+      warningMessage: data.warning ?? null,
+      errorMessage: null,
+      isGenerating: false,
+      status:
+        data.source === "nvidia"
+          ? "Validated NVIDIA PlanetSpec"
+          : "Using local fallback PlanetSpec"
+    });
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "Planet generation failed.";
+    set({
+      isGenerating: false,
+      errorMessage: message,
+      warningMessage: "The renderer is still using the current local planet.",
+      status: "Generation failed safely"
+    });
+  }
+}
+
 export const usePlanetStore = create<PlanetStoreState>()((set, get) => ({
-  selectedPlanetSeed: samplePlanets[0].seed,
+  currentPlanet: samplePlanets[0],
   prompt: "",
   isGenerating: false,
-  mockStatus: "Local renderer online",
+  status: "Local renderer online",
+  source: "local",
+  warningMessage: null,
+  errorMessage: null,
   setPrompt: (prompt) => set({ prompt }),
-  selectPlanet: (seed) =>
+  selectPlanet: (seed) => {
+    const planet = findPlanetBySeed(seed);
     set({
-      selectedPlanetSeed: findPlanetBySeed(seed).seed,
-      mockStatus: "Loaded local PlanetSpec"
-    }),
-  generatePlanet: async () => {
+      currentPlanet: planet,
+      source: "local",
+      warningMessage: null,
+      errorMessage: null,
+      status: "Loaded local PlanetSpec"
+    });
+  },
+  generatePlanet: () => {
     const prompt = get().prompt.trim();
-    set({ isGenerating: true, mockStatus: "Synthesizing local sample" });
-    await new Promise((resolve) => {
-      window.setTimeout(resolve, 520);
-    });
-    const planet = prompt.length > 0 ? pickPlanetForPrompt(prompt) : chooseRandomPlanet();
-    set({
-      selectedPlanetSeed: planet.seed,
-      isGenerating: false,
-      mockStatus: "Generated from local presets"
-    });
+    const requestPrompt = prompt.length > 0 ? prompt : "Create a cinematic procedural planet.";
+    return runPlanetRequest(set, () =>
+      requestGeneratedPlanet({ action: "generate", prompt: requestPrompt })
+    );
   },
   randomExample: () => {
     const planet = chooseRandomPlanet();
     set({
-      selectedPlanetSeed: planet.seed,
+      currentPlanet: planet,
       prompt: planet.lore.shortDescription,
-      mockStatus: "Random local example selected"
+      source: "local",
+      warningMessage: null,
+      errorMessage: null,
+      status: "Random local example selected"
     });
   },
   remixPlanet: () => {
-    const planet = pickNextPlanet(get().selectedPlanetSeed);
-    set({
-      selectedPlanetSeed: planet.seed,
-      mockStatus: "Remix mocked with next preset"
-    });
+    const { currentPlanet, prompt } = get();
+    return runPlanetRequest(set, () =>
+      requestGeneratedPlanet({
+        action: "remix",
+        prompt: prompt.trim() || undefined,
+        currentSpec: currentPlanet
+      })
+    );
   },
-  makeMoreHostile: () =>
-    set({
-      selectedPlanetSeed: "ferrum-pyra-industry",
-      mockStatus: "Hostility mock: volcanic preset loaded"
-    }),
-  makeMoreBeautiful: () =>
-    set({
-      selectedPlanetSeed: "luma-verdant-fractured-moon",
-      mockStatus: "Beauty mock: bioluminescent preset loaded"
-    }),
-  simulateFuture: () =>
-    set({
-      mockStatus: "Simulation mock: 1000 years advanced locally"
-    }),
+  makeMoreHostile: () => {
+    const { currentPlanet } = get();
+    return runPlanetRequest(set, () =>
+      requestGeneratedPlanet({ action: "hostile", currentSpec: currentPlanet })
+    );
+  },
+  makeMoreBeautiful: () => {
+    const { currentPlanet } = get();
+    return runPlanetRequest(set, () =>
+      requestGeneratedPlanet({ action: "beautiful", currentSpec: currentPlanet })
+    );
+  },
+  simulateFuture: () => {
+    const { currentPlanet } = get();
+    return runPlanetRequest(set, () =>
+      requestGeneratedPlanet({ action: "future", currentSpec: currentPlanet })
+    );
+  },
   savePlanet: () =>
     set({
-      mockStatus: "Save mock: persistence arrives in a later phase"
+      status: "Save mock: persistence arrives in a later phase"
     })
 }));

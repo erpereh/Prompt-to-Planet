@@ -1,3 +1,6 @@
+"use client";
+
+import { usePlanetStore } from "@/store/planet-store";
 import type { PlanetSpec } from "@/types/planet";
 
 interface PlanetInfoPanelProps {
@@ -42,6 +45,7 @@ export function PlanetInfoPanel({ planet, status }: PlanetInfoPanelProps) {
       <p className="mt-3 rounded-2xl border border-cyan-200/15 bg-cyan-200/5 px-3 py-2 text-sm text-cyan-100">
         {status}
       </p>
+      <StoreMessages />
 
       <div className="mt-5 grid gap-4">
         <StatBar label="Habitability" value={planet.habitability} tone="safe" />
@@ -106,5 +110,29 @@ export function PlanetInfoPanel({ planet, status }: PlanetInfoPanelProps) {
         </section>
       </div>
     </aside>
+  );
+}
+
+function StoreMessages() {
+  const warningMessage = usePlanetStore((state) => state.warningMessage);
+  const errorMessage = usePlanetStore((state) => state.errorMessage);
+
+  if (!warningMessage && !errorMessage) {
+    return null;
+  }
+
+  return (
+    <div className="mt-3 grid gap-2 text-sm">
+      {warningMessage ? (
+        <p className="rounded-2xl border border-amber-200/20 bg-amber-200/10 px-3 py-2 text-amber-100">
+          {warningMessage}
+        </p>
+      ) : null}
+      {errorMessage ? (
+        <p className="rounded-2xl border border-red-300/20 bg-red-400/10 px-3 py-2 text-red-100">
+          {errorMessage}
+        </p>
+      ) : null}
+    </div>
   );
 }

@@ -2,7 +2,6 @@
 
 import dynamic from "next/dynamic";
 
-import { findPlanetBySeed } from "@/lib/planet-presets";
 import { usePlanetStore } from "@/store/planet-store";
 
 import { GenerationLoader } from "./GenerationLoader";
@@ -24,10 +23,9 @@ const PlanetScene = dynamic(
 );
 
 export function PromptToPlanetApp() {
-  const selectedPlanetSeed = usePlanetStore((state) => state.selectedPlanetSeed);
+  const planet = usePlanetStore((state) => state.currentPlanet);
   const isGenerating = usePlanetStore((state) => state.isGenerating);
-  const mockStatus = usePlanetStore((state) => state.mockStatus);
-  const planet = findPlanetBySeed(selectedPlanetSeed);
+  const status = usePlanetStore((state) => state.status);
 
   return (
     <main className="relative min-h-dvh overflow-hidden px-4 py-5 sm:px-6 lg:px-8">
@@ -36,14 +34,14 @@ export function PromptToPlanetApp() {
         <header className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
           <div>
             <p className="text-sm font-semibold uppercase tracking-[0.34em] text-cyan-200/80">
-              Local PlanetSpec Renderer
+              NVIDIA NIM PlanetSpec Renderer
             </p>
             <h1 className="font-[var(--font-display)] text-4xl font-bold tracking-normal text-white sm:text-6xl">
               Prompt-to-Planet
             </h1>
           </div>
           <div className="glass-panel rounded-2xl px-4 py-3 text-sm text-slate-200">
-            <span className="text-cyan-200">Phase 1:</span> local procedural MVP
+            <span className="text-cyan-200">Phase 2:</span> NIM generation with local fallback
           </div>
         </header>
 
@@ -55,11 +53,11 @@ export function PromptToPlanetApp() {
 
           <div className="relative min-h-[470px]">
             <PlanetScene planet={planet} />
-            <GenerationLoader active={isGenerating} status={mockStatus} />
+            <GenerationLoader active={isGenerating} status={status} />
           </div>
 
           <div className="flex flex-col gap-4">
-            <PlanetInfoPanel planet={planet} status={mockStatus} />
+            <PlanetInfoPanel planet={planet} status={status} />
             <PlanetActions />
           </div>
         </section>
