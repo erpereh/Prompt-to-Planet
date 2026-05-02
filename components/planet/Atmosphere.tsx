@@ -2,31 +2,49 @@
 
 import * as THREE from "three";
 
+import { getPlanetVisualGrammar } from "@/lib/procedural/visual-grammar";
+import type { PlanetSpec } from "@/types/planet";
+
 interface AtmosphereProps {
-  readonly color: string;
+  readonly spec: PlanetSpec;
 }
 
-export function Atmosphere({ color }: AtmosphereProps) {
+export function Atmosphere({ spec }: AtmosphereProps) {
+  const grammar = getPlanetVisualGrammar(spec);
+  const innerOpacity = grammar.atmosphereOpacity;
+  const outerOpacity = grammar.atmosphereOpacity * 0.36;
+
   return (
     <group>
       <mesh>
-        <sphereGeometry args={[1.49, 96, 96]} />
+        <sphereGeometry args={[1.58, 128, 128]} />
         <meshBasicMaterial
-          color={color}
+          color={spec.palette.atmosphere}
           transparent
-          opacity={0.16}
+          opacity={innerOpacity}
           side={THREE.BackSide}
           blending={THREE.AdditiveBlending}
           depthWrite={false}
         />
       </mesh>
       <mesh>
-        <sphereGeometry args={[1.62, 96, 96]} />
+        <sphereGeometry args={[grammar.atmosphereRadius, 128, 128]} />
         <meshBasicMaterial
-          color={color}
+          color={spec.palette.accent}
           transparent
-          opacity={0.055}
+          opacity={outerOpacity}
           side={THREE.BackSide}
+          blending={THREE.AdditiveBlending}
+          depthWrite={false}
+        />
+      </mesh>
+      <mesh scale={[1.04, 1.04, 1.04]} rotation={[0.4, 0, -0.2]}>
+        <ringGeometry args={[1.58, grammar.atmosphereRadius + 0.18, 192]} />
+        <meshBasicMaterial
+          color={spec.palette.atmosphere}
+          transparent
+          opacity={grammar.signature === "aurora_ice" ? 0.11 : 0.045}
+          side={THREE.DoubleSide}
           blending={THREE.AdditiveBlending}
           depthWrite={false}
         />

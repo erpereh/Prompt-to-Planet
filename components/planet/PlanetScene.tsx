@@ -22,19 +22,20 @@ export function PlanetScene({ planet }: PlanetSceneProps) {
   return (
     <div className="planet-canvas h-full min-h-[420px] w-full overflow-hidden rounded-[28px] border border-cyan-200/15">
       <Canvas
-        camera={{ position: [0, 0.45, 5.2], fov: 42 }}
+        camera={{ position: [0.08, 0.42, 4.65], fov: 39 }}
         dpr={[1, 2]}
         gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
       >
         <color attach="background" args={["#02040a"]} />
         <fog attach="fog" args={["#050817", 5, 13]} />
-        <ambientLight intensity={0.52} />
-        <directionalLight position={[4, 3, 5]} intensity={2.4} color="#f7fbff" />
-        <directionalLight position={[-5, -1, -2]} intensity={0.65} color={planet.palette.accent} />
+        <ambientLight intensity={0.34} />
+        <directionalLight position={[4.8, 3.4, 4.4]} intensity={2.85} color="#f7fbff" />
+        <directionalLight position={[-4.8, 0.4, -2.2]} intensity={1.15} color={planet.palette.atmosphere} />
+        <pointLight position={[-2.8, 2.4, 2.5]} intensity={0.85} color={planet.palette.accent} />
         <Suspense fallback={null}>
           <StarField seed={planet.seed} />
           <PlanetMesh spec={planet} />
-          <Atmosphere color={planet.palette.atmosphere} />
+          <Atmosphere spec={planet} />
           {planet.clouds.enabled ? <CloudLayer spec={planet} /> : null}
           {planet.rings.enabled ? <RingSystem spec={planet} /> : null}
           {planet.moons.length > 0 ? <MoonSystem moons={planet.moons} seed={planet.seed} /> : null}

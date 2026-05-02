@@ -17,12 +17,12 @@ export function MoonSystem({ moons, seed }: MoonSystemProps) {
   const fragments = useMemo(() => {
     const random = createSeededRandom(`${seed}:moon-fragments`);
     return moons.map((moon) =>
-      Array.from({ length: moon.broken ? 9 : 0 }, (_, index) => ({
+      Array.from({ length: moon.broken ? 18 : 0 }, (_, index) => ({
         id: `${moon.name}-${index}`,
         angle: random() * Math.PI * 2,
-        radius: moon.size * (1.4 + random() * 1.8),
-        size: moon.size * (0.12 + random() * 0.16),
-        y: (random() - 0.5) * moon.size
+        radius: moon.size * (1.75 + random() * 3.2),
+        size: moon.size * (0.1 + random() * 0.22),
+        y: (random() - 0.5) * moon.size * 1.5
       }))
     );
   }, [moons, seed]);
@@ -47,7 +47,13 @@ export function MoonSystem({ moons, seed }: MoonSystemProps) {
           <group key={moon.name} position={position}>
             <mesh>
               <sphereGeometry args={[moon.size, 32, 32]} />
-              <meshStandardMaterial color="#d6e4ff" roughness={0.84} metalness={0.05} />
+              <meshStandardMaterial
+                color={moon.broken ? "#dbe7ff" : "#d6e4ff"}
+                roughness={0.78}
+                metalness={moon.broken ? 0.18 : 0.05}
+                emissive={moon.broken ? "#85f7ff" : "#000000"}
+                emissiveIntensity={moon.broken ? 0.12 : 0}
+              />
             </mesh>
             {fragments[moonIndex].map((fragment) => (
               <mesh
@@ -59,7 +65,13 @@ export function MoonSystem({ moons, seed }: MoonSystemProps) {
                 ]}
               >
                 <dodecahedronGeometry args={[fragment.size, 0]} />
-                <meshStandardMaterial color="#b9c4d8" roughness={0.76} />
+                <meshStandardMaterial
+                  color="#d6f2ff"
+                  roughness={0.62}
+                  metalness={0.12}
+                  emissive="#72ffe7"
+                  emissiveIntensity={0.1}
+                />
               </mesh>
             ))}
           </group>

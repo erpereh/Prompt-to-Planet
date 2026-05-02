@@ -4,7 +4,8 @@ import { useFrame } from "@react-three/fiber";
 import { useMemo, useRef } from "react";
 import * as THREE from "three";
 
-import { createPlanetTexture } from "@/lib/procedural/texture";
+import { createPlanetEmissiveTexture, createPlanetTexture } from "@/lib/procedural/texture";
+import { getPlanetVisualGrammar } from "@/lib/procedural/visual-grammar";
 import type { PlanetSpec } from "@/types/planet";
 
 interface PlanetMeshProps {
@@ -13,8 +14,17 @@ interface PlanetMeshProps {
 
 export function PlanetMesh({ spec }: PlanetMeshProps) {
   const meshRef = useRef<THREE.Mesh>(null);
+  const grammar = useMemo(() => getPlanetVisualGrammar(spec), [spec]);
   const texture = useMemo(() => {
     const canvas = createPlanetTexture(spec, { size: 768 });
+    const nextTexture = new THREE.CanvasTexture(canvas);
+    nextTexture.colorSpace = THREE.SRGBColorSpace;
+    nextTexture.anisotropy = 8;
+    nextTexture.needsUpdate = true;
+    return nextTexture;
+  }, [spec]);
+  const emissiveTexture = useMemo(() => {
+    const canvas = createPlanetEmissiveTexture(spec, { size: 768 });
     const nextTexture = new THREE.CanvasTexture(canvas);
     nextTexture.colorSpace = THREE.SRGBColorSpace;
     nextTexture.anisotropy = 8;
@@ -31,15 +41,16 @@ export function PlanetMesh({ spec }: PlanetMeshProps) {
 
   return (
     <mesh ref={meshRef} castShadow receiveShadow>
-      <sphereGeometry args={[1.42, 128, 128]} />
+      <sphereGeometry args={[1.5, 160, 160]} />
       <meshStandardMaterial
         map={texture}
         bumpMap={texture}
-        bumpScale={0.045 + spec.terrain.mountainIntensity * 0.075}
-        roughness={0.58}
-        metalness={spec.type === "mechanical" ? 0.38 : 0.08}
+        bumpScale={grammar.bumpScale}
+        roughness={grammar.roughness}
+        metalness={grammar.metalness}
         emissive={spec.palette.accent}
-        emissiveIntensity={spec.ocean.type === "glowing_ocean" ? 0.18 : 0.06}
+        emissiveMap={emissiveTexture}
+        emissiveIntensity={grammar.emissiveIntensity}
       />
     </mesh>
   );

@@ -7,28 +7,28 @@ export const samplePlanets = [
     type: "oceanic",
     mood: "Haunted emerald storms over endless black water",
     palette: {
-      primary: "#0f8f6f",
-      secondary: "#183f5f",
-      accent: "#9cff6f",
+      primary: "#1aa381",
+      secondary: "#0b2f56",
+      accent: "#a7ff63",
       atmosphere: "#71ffd1",
-      ocean: "#042b47",
+      ocean: "#03253f",
       clouds: "#b6ffe6"
     },
     terrain: {
-      landRatio: 0.22,
-      mountainIntensity: 0.36,
+      landRatio: 0.18,
+      mountainIntensity: 0.44,
       craterDensity: 0.12,
-      noiseScale: 3.8
+      noiseScale: 4.3
     },
     ocean: {
       enabled: true,
       type: "water",
-      coverage: 0.78
+      coverage: 0.82
     },
     clouds: {
       enabled: true,
-      density: 0.66,
-      speed: 0.58
+      density: 0.76,
+      speed: 0.7
     },
     rings: {
       enabled: false
@@ -80,18 +80,18 @@ export const samplePlanets = [
     type: "ice",
     mood: "Silent, ceremonial, and lit from below",
     palette: {
-      primary: "#c8e8ff",
-      secondary: "#6b7fd7",
-      accent: "#c17dff",
-      atmosphere: "#a071ff",
+      primary: "#e4f7ff",
+      secondary: "#5a77d6",
+      accent: "#c986ff",
+      atmosphere: "#8db7ff",
       ocean: "#87d8ff",
       clouds: "#f2fbff"
     },
     terrain: {
       landRatio: 0.48,
-      mountainIntensity: 0.74,
+      mountainIntensity: 0.82,
       craterDensity: 0.28,
-      noiseScale: 5.4
+      noiseScale: 6.1
     },
     ocean: {
       enabled: true,
@@ -100,13 +100,13 @@ export const samplePlanets = [
     },
     clouds: {
       enabled: true,
-      density: 0.34,
+      density: 0.42,
       speed: 0.22
     },
     rings: {
       enabled: true,
       color: "#ba9dff",
-      density: 0.36
+      density: 0.44
     },
     moons: [
       {
@@ -160,28 +160,28 @@ export const samplePlanets = [
     type: "volcanic",
     mood: "Brutal, productive, and burning through its own night",
     palette: {
-      primary: "#8e1f14",
-      secondary: "#2b2528",
-      accent: "#ff9b35",
-      atmosphere: "#ff6a3d",
-      ocean: "#ff4b1c",
-      clouds: "#6b5b54"
+      primary: "#76170f",
+      secondary: "#151113",
+      accent: "#ffb13b",
+      atmosphere: "#ff5b2a",
+      ocean: "#ff2f12",
+      clouds: "#5f5550"
     },
     terrain: {
       landRatio: 0.86,
       mountainIntensity: 0.92,
-      craterDensity: 0.72,
-      noiseScale: 6.8
+      craterDensity: 0.84,
+      noiseScale: 7.4
     },
     ocean: {
       enabled: true,
       type: "lava",
-      coverage: 0.18
+      coverage: 0.24
     },
     clouds: {
       enabled: true,
-      density: 0.78,
-      speed: 0.41
+      density: 0.86,
+      speed: 0.3
     },
     rings: {
       enabled: false
@@ -189,7 +189,7 @@ export const samplePlanets = [
     moons: [
       {
         name: "Cinder Relay",
-        size: 0.11,
+        size: 0.16,
         distance: 3.6,
         broken: true
       }
@@ -234,39 +234,39 @@ export const samplePlanets = [
     type: "jungle",
     mood: "Lush, fluorescent, and suspiciously engineered",
     palette: {
-      primary: "#28c05f",
-      secondary: "#123b40",
-      accent: "#f7ff5a",
+      primary: "#24c86a",
+      secondary: "#082f37",
+      accent: "#eaff4c",
       atmosphere: "#5affc8",
-      ocean: "#1ef0c8",
+      ocean: "#18ffd7",
       clouds: "#d3ffe8"
     },
     terrain: {
-      landRatio: 0.58,
-      mountainIntensity: 0.52,
+      landRatio: 0.62,
+      mountainIntensity: 0.58,
       craterDensity: 0.1,
       noiseScale: 4.6
     },
     ocean: {
       enabled: true,
       type: "glowing_ocean",
-      coverage: 0.38
+      coverage: 0.42
     },
     clouds: {
       enabled: true,
-      density: 0.5,
-      speed: 0.63
+      density: 0.56,
+      speed: 0.66
     },
     rings: {
       enabled: true,
       color: "#d8ff65",
-      density: 0.22
+      density: 0.42
     },
     moons: [
       {
         name: "Aster Rupt",
-        size: 0.24,
-        distance: 4.2,
+        size: 0.3,
+        distance: 4.35,
         broken: true
       }
     ],
