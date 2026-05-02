@@ -24,6 +24,7 @@ const PlanetScene = dynamic(
 
 export function PromptToPlanetApp() {
   const planet = usePlanetStore((state) => state.currentPlanet);
+  const renderQuality = usePlanetStore((state) => state.renderQuality);
   const isGenerating = usePlanetStore((state) => state.isGenerating);
   const status = usePlanetStore((state) => state.status);
 
@@ -52,7 +53,7 @@ export function PromptToPlanetApp() {
           </div>
 
           <div className="relative min-h-[470px]">
-            <PlanetScene planet={planet} />
+            <PlanetScene planet={planet} quality={renderQuality} />
             <GenerationLoader active={isGenerating} status={status} />
           </div>
 

@@ -3,6 +3,7 @@
 import { create } from "zustand";
 
 import { findPlanetBySeed } from "@/lib/planet-presets";
+import { DEFAULT_RENDER_QUALITY, type RenderQuality } from "@/lib/renderer-quality";
 import { samplePlanets } from "@/lib/sample-planets";
 import type { PlanetSpec } from "@/types/planet";
 
@@ -14,10 +15,12 @@ interface PlanetStoreState {
   readonly prompt: string;
   readonly isGenerating: boolean;
   readonly status: string;
+  readonly renderQuality: RenderQuality;
   readonly source: PlanetSource;
   readonly warningMessage: string | null;
   readonly errorMessage: string | null;
   readonly setPrompt: (prompt: string) => void;
+  readonly setRenderQuality: (quality: RenderQuality) => void;
   readonly selectPlanet: (seed: string) => void;
   readonly generatePlanet: () => Promise<void>;
   readonly randomExample: () => void;
@@ -111,10 +114,16 @@ export const usePlanetStore = create<PlanetStoreState>()((set, get) => ({
   prompt: "",
   isGenerating: false,
   status: "Local renderer online",
+  renderQuality: DEFAULT_RENDER_QUALITY,
   source: "local",
   warningMessage: null,
   errorMessage: null,
   setPrompt: (prompt) => set({ prompt }),
+  setRenderQuality: (quality) =>
+    set({
+      renderQuality: quality,
+      status: `Renderer quality set to ${quality}`
+    }),
   selectPlanet: (seed) => {
     const planet = findPlanetBySeed(seed);
     set({

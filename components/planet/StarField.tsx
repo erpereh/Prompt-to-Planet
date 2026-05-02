@@ -4,17 +4,19 @@ import { useMemo } from "react";
 import * as THREE from "three";
 
 import { createSeededRandom } from "@/lib/procedural/seed";
+import type { RenderQualityConfig } from "@/lib/renderer-quality";
 
 interface StarFieldProps {
   readonly seed: string;
+  readonly config: RenderQualityConfig;
 }
 
-export function StarField({ seed }: StarFieldProps) {
+export function StarField({ seed, config }: StarFieldProps) {
   const positions = useMemo(() => {
     const random = createSeededRandom(`${seed}:stars`);
     const vertices: number[] = [];
 
-    for (let index = 0; index < 900; index += 1) {
+    for (let index = 0; index < config.starCount; index += 1) {
       const radius = 9 + random() * 15;
       const theta = random() * Math.PI * 2;
       const phi = Math.acos(2 * random() - 1);
@@ -26,7 +28,7 @@ export function StarField({ seed }: StarFieldProps) {
     }
 
     return new Float32Array(vertices);
-  }, [seed]);
+  }, [config.starCount, seed]);
 
   return (
     <points>

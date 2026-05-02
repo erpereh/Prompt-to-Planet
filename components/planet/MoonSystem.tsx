@@ -5,19 +5,21 @@ import { useMemo, useRef } from "react";
 import * as THREE from "three";
 
 import { createSeededRandom } from "@/lib/procedural/seed";
+import type { RenderQualityConfig } from "@/lib/renderer-quality";
 import type { PlanetSpec } from "@/types/planet";
 
 interface MoonSystemProps {
   readonly moons: PlanetSpec["moons"];
   readonly seed: string;
+  readonly config: RenderQualityConfig;
 }
 
-export function MoonSystem({ moons, seed }: MoonSystemProps) {
+export function MoonSystem({ moons, seed, config }: MoonSystemProps) {
   const groupRef = useRef<THREE.Group>(null);
   const fragments = useMemo(() => {
     const random = createSeededRandom(`${seed}:moon-fragments`);
     return moons.map((moon) =>
-      Array.from({ length: moon.broken ? 18 : 0 }, (_, index) => ({
+      Array.from({ length: moon.broken ? config.brokenMoonFragments : 0 }, (_, index) => ({
         id: `${moon.name}-${index}`,
         angle: random() * Math.PI * 2,
         radius: moon.size * (1.75 + random() * 3.2),
@@ -25,7 +27,7 @@ export function MoonSystem({ moons, seed }: MoonSystemProps) {
         y: (random() - 0.5) * moon.size * 1.5
       }))
     );
-  }, [moons, seed]);
+  }, [config.brokenMoonFragments, moons, seed]);
 
   useFrame((_, delta) => {
     if (groupRef.current) {
@@ -46,7 +48,7 @@ export function MoonSystem({ moons, seed }: MoonSystemProps) {
         return (
           <group key={moon.name} position={position}>
             <mesh>
-              <sphereGeometry args={[moon.size, 32, 32]} />
+              <sphereGeometry args={[moon.size, config.moonSegments, config.moonSegments]} />
               <meshStandardMaterial
                 color={moon.broken ? "#dbe7ff" : "#d6e4ff"}
                 roughness={0.78}

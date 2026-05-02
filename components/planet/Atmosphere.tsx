@@ -3,13 +3,15 @@
 import * as THREE from "three";
 
 import { getPlanetVisualGrammar } from "@/lib/procedural/visual-grammar";
+import type { RenderQualityConfig } from "@/lib/renderer-quality";
 import type { PlanetSpec } from "@/types/planet";
 
 interface AtmosphereProps {
   readonly spec: PlanetSpec;
+  readonly config: RenderQualityConfig;
 }
 
-export function Atmosphere({ spec }: AtmosphereProps) {
+export function Atmosphere({ spec, config }: AtmosphereProps) {
   const grammar = getPlanetVisualGrammar(spec);
   const innerOpacity = grammar.atmosphereOpacity;
   const outerOpacity = grammar.atmosphereOpacity * 0.36;
@@ -17,7 +19,7 @@ export function Atmosphere({ spec }: AtmosphereProps) {
   return (
     <group>
       <mesh>
-        <sphereGeometry args={[1.58, 128, 128]} />
+        <sphereGeometry args={[1.58, config.atmosphereSegments, config.atmosphereSegments]} />
         <meshBasicMaterial
           color={spec.palette.atmosphere}
           transparent
@@ -28,7 +30,7 @@ export function Atmosphere({ spec }: AtmosphereProps) {
         />
       </mesh>
       <mesh>
-        <sphereGeometry args={[grammar.atmosphereRadius, 128, 128]} />
+        <sphereGeometry args={[grammar.atmosphereRadius, config.atmosphereSegments, config.atmosphereSegments]} />
         <meshBasicMaterial
           color={spec.palette.accent}
           transparent
@@ -39,7 +41,7 @@ export function Atmosphere({ spec }: AtmosphereProps) {
         />
       </mesh>
       <mesh scale={[1.04, 1.04, 1.04]} rotation={[0.4, 0, -0.2]}>
-        <ringGeometry args={[1.58, grammar.atmosphereRadius + 0.18, 192]} />
+        <ringGeometry args={[1.58, grammar.atmosphereRadius + 0.18, config.ringSegments]} />
         <meshBasicMaterial
           color={spec.palette.atmosphere}
           transparent

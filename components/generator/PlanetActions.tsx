@@ -2,6 +2,7 @@
 
 import { Dices, Heart, Radiation, RefreshCcw, Save, WandSparkles } from "lucide-react";
 
+import { renderQualityOptions } from "@/lib/renderer-quality";
 import { usePlanetStore } from "@/store/planet-store";
 
 const actions = [
@@ -20,6 +21,8 @@ export function PlanetActions() {
   const simulateFuture = usePlanetStore((state) => state.simulateFuture);
   const savePlanet = usePlanetStore((state) => state.savePlanet);
   const randomExample = usePlanetStore((state) => state.randomExample);
+  const renderQuality = usePlanetStore((state) => state.renderQuality);
+  const setRenderQuality = usePlanetStore((state) => state.setRenderQuality);
 
   const handlers = {
     remixPlanet,
@@ -35,6 +38,22 @@ export function PlanetActions() {
       <h2 className="font-[var(--font-display)] text-xl font-semibold text-white">
         Planet evolution
       </h2>
+      <div className="mt-3 flex rounded-2xl border border-white/10 bg-black/20 p-1">
+        {renderQualityOptions.map((quality) => (
+          <button
+            key={quality}
+            type="button"
+            onClick={() => setRenderQuality(quality)}
+            className={`min-h-10 flex-1 rounded-xl px-2 text-sm font-semibold capitalize transition ${
+              renderQuality === quality
+                ? "bg-cyan-200/18 text-cyan-100"
+                : "text-slate-300 hover:bg-white/10"
+            }`}
+          >
+            {quality}
+          </button>
+        ))}
+      </div>
       <div className="mt-3 grid grid-cols-2 gap-2">
         {actions.map(({ label, icon: Icon, action }) => (
           <button

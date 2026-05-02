@@ -1,10 +1,12 @@
 "use client";
 
 import type { PlanetSpec } from "@/types/planet";
+import type { RenderQualityConfig } from "@/lib/renderer-quality";
 
 interface PointsOfInterestProps {
   readonly points: PlanetSpec["lore"]["pointsOfInterest"];
   readonly accent: string;
+  readonly config: RenderQualityConfig;
 }
 
 function toCartesian(latitude: number, longitude: number, radius: number): [number, number, number] {
@@ -17,7 +19,7 @@ function toCartesian(latitude: number, longitude: number, radius: number): [numb
   ];
 }
 
-export function PointsOfInterest({ points, accent }: PointsOfInterestProps) {
+export function PointsOfInterest({ points, accent, config }: PointsOfInterestProps) {
   return (
     <group>
       {points.map((point) => (
@@ -25,7 +27,7 @@ export function PointsOfInterest({ points, accent }: PointsOfInterestProps) {
           key={`${point.name}-${point.latitude}-${point.longitude}`}
           position={toCartesian(point.latitude, point.longitude, 1.51)}
         >
-          <sphereGeometry args={[0.028, 16, 16]} />
+          <sphereGeometry args={[0.028, config.poiSegments, config.poiSegments]} />
           <meshBasicMaterial color={accent} />
         </mesh>
       ))}

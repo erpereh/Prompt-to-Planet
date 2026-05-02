@@ -1,28 +1,70 @@
 "use client";
 
 import { useFrame } from "@react-three/fiber";
-import { useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 
 import { createCloudTexture } from "@/lib/procedural/texture";
 import { getPlanetVisualGrammar } from "@/lib/procedural/visual-grammar";
+import type { RenderQuality, RenderQualityConfig } from "@/lib/renderer-quality";
 import type { PlanetSpec } from "@/types/planet";
 
 interface CloudLayerProps {
   readonly spec: PlanetSpec;
+  readonly quality: RenderQuality;
+  readonly config: RenderQualityConfig;
 }
 
-export function CloudLayer({ spec }: CloudLayerProps) {
+function createCloudCanvasTexture(
+  spec: PlanetSpec,
+  size: number,
+  anisotropy: number,
+  quality: RenderQuality
+): THREE.CanvasTexture {
+  const start = performance.now();
+  const texture = new THREE.CanvasTexture(createCloudTexture(spec, { size }));
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.anisotropy = anisotropy;
+  texture.needsUpdate = true;
+
+  if (process.env.NODE_ENV === "development") {
+    console.info(
+      `[renderer] clouds texture ${size}px (${quality}) generated in ${Math.round(performance.now() - start)}ms`
+    );
+  }
+
+  return texture;
+}
+
+export function CloudLayer({ spec, quality, config }: CloudLayerProps) {
   const meshRef = useRef<THREE.Mesh>(null);
   const grammar = useMemo(() => getPlanetVisualGrammar(spec), [spec]);
-  const texture = useMemo(() => {
-    const canvas = createCloudTexture(spec, { size: 768 });
-    const nextTexture = new THREE.CanvasTexture(canvas);
-    nextTexture.colorSpace = THREE.SRGBColorSpace;
-    nextTexture.anisotropy = 8;
-    nextTexture.needsUpdate = true;
-    return nextTexture;
-  }, [spec]);
+  const initialTexture = useMemo(
+    () => createCloudCanvasTexture(spec, 128, 1, quality),
+    [quality, spec]
+  );
+  const [texture, setTexture] = useState(initialTexture);
+
+  useEffect(() => {
+    return () => initialTexture.dispose();
+  }, [initialTexture]);
+
+  useEffect(() => {
+    const id = window.setTimeout(() => {
+      const nextTexture = createCloudCanvasTexture(
+        spec,
+        config.cloudTextureSize,
+        config.anisotropy,
+        quality
+      );
+      setTexture((current) => {
+        current.dispose();
+        return nextTexture;
+      });
+    }, 120);
+
+    return () => window.clearTimeout(id);
+  }, [config, quality, spec]);
 
   useFrame((_, delta) => {
     if (meshRef.current) {
@@ -32,7 +74,7 @@ export function CloudLayer({ spec }: CloudLayerProps) {
 
   return (
     <mesh ref={meshRef}>
-      <sphereGeometry args={[1.535, 128, 128]} />
+      <sphereGeometry args={[1.535, config.cloudSegments, config.cloudSegments]} />
       <meshStandardMaterial
         map={texture}
         transparent

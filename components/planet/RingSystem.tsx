@@ -5,13 +5,15 @@ import { useMemo, useRef } from "react";
 import * as THREE from "three";
 
 import { createSeededRandom } from "@/lib/procedural/seed";
+import type { RenderQualityConfig } from "@/lib/renderer-quality";
 import type { PlanetSpec } from "@/types/planet";
 
 interface RingSystemProps {
   readonly spec: PlanetSpec;
+  readonly config: RenderQualityConfig;
 }
 
-export function RingSystem({ spec }: RingSystemProps) {
+export function RingSystem({ spec, config }: RingSystemProps) {
   const ringRef = useRef<THREE.Mesh>(null);
   const density = spec.rings.density ?? 0.35;
   const bands = useMemo(() => {
@@ -40,7 +42,7 @@ export function RingSystem({ spec }: RingSystemProps) {
     <group ref={ringRef} rotation={[1.03, 0.22, -0.38]}>
       {bands.map((band, index) => (
         <mesh key={band.id} rotation={[0, 0, index * 0.004]}>
-          <ringGeometry args={[band.inner, band.outer, 256]} />
+          <ringGeometry args={[band.inner, band.outer, config.ringSegments]} />
           <meshBasicMaterial
             color={band.color}
             transparent
