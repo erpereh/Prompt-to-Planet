@@ -1,0 +1,53 @@
+"use client";
+
+import { Dices, Heart, Radiation, RefreshCcw, Save, WandSparkles } from "lucide-react";
+
+import { usePlanetStore } from "@/store/planet-store";
+
+const actions = [
+  { label: "Remix", icon: RefreshCcw, action: "remixPlanet" },
+  { label: "More hostile", icon: Radiation, action: "makeMoreHostile" },
+  { label: "More beautiful", icon: Heart, action: "makeMoreBeautiful" },
+  { label: "Simulate 1000 years", icon: WandSparkles, action: "simulateFuture" },
+  { label: "Save planet", icon: Save, action: "savePlanet" },
+  { label: "Random example", icon: Dices, action: "randomExample" }
+] as const;
+
+export function PlanetActions() {
+  const remixPlanet = usePlanetStore((state) => state.remixPlanet);
+  const makeMoreHostile = usePlanetStore((state) => state.makeMoreHostile);
+  const makeMoreBeautiful = usePlanetStore((state) => state.makeMoreBeautiful);
+  const simulateFuture = usePlanetStore((state) => state.simulateFuture);
+  const savePlanet = usePlanetStore((state) => state.savePlanet);
+  const randomExample = usePlanetStore((state) => state.randomExample);
+
+  const handlers = {
+    remixPlanet,
+    makeMoreHostile,
+    makeMoreBeautiful,
+    simulateFuture,
+    savePlanet,
+    randomExample
+  };
+
+  return (
+    <section className="glass-panel rounded-[28px] p-4">
+      <h2 className="font-[var(--font-display)] text-xl font-semibold text-white">
+        Mock controls
+      </h2>
+      <div className="mt-3 grid grid-cols-2 gap-2">
+        {actions.map(({ label, icon: Icon, action }) => (
+          <button
+            key={label}
+            type="button"
+            onClick={handlers[action]}
+            className="flex min-h-12 items-center justify-center gap-2 rounded-2xl border border-white/10 bg-white/[0.045] px-3 py-2 text-sm font-semibold text-slate-100 transition hover:border-cyan-200/35 hover:bg-cyan-200/10"
+          >
+            <Icon size={16} aria-hidden="true" />
+            {label}
+          </button>
+        ))}
+      </div>
+    </section>
+  );
+}

@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --background: #03050d;
+  --foreground: #f4fbff;
+  --panel: rgba(7, 14, 28, 0.72);
+  --panel-strong: rgba(11, 24, 44, 0.88);
+  --line: rgba(161, 221, 255, 0.24);
+  --cyan: #65f6ff;
+  --green: #b6ff6a;
+  --violet: #a78bfa;
+  --danger: #ff7a45;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background: var(--background);
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(circle at 20% 10%, rgba(101, 246, 255, 0.16), transparent 28rem),
+    radial-gradient(circle at 78% 18%, rgba(167, 139, 250, 0.16), transparent 30rem),
+    radial-gradient(circle at 50% 95%, rgba(182, 255, 106, 0.1), transparent 24rem),
+    linear-gradient(135deg, #03050d 0%, #07111f 48%, #02040a 100%);
+  color: var(--foreground);
+  font-family: var(--font-body), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+button,
+textarea {
+  font: inherit;
+}
+
+button:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: rgba(101, 246, 255, 0.32);
+}
+
+.space-grid {
+  background-image:
+    linear-gradient(rgba(101, 246, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(101, 246, 255, 0.055) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(circle at 50% 46%, black, transparent 72%);
+}
+
+.glass-panel {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.38);
+  backdrop-filter: blur(22px);
+}
+
+.planet-canvas {
+  background:
+    radial-gradient(circle at 50% 48%, rgba(67, 255, 203, 0.16), transparent 18rem),
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.05), transparent 28rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
