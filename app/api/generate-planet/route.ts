@@ -19,14 +19,23 @@ type GeneratePlanetResponse =
       readonly error: string;
     };
 
-const MISSING_KEY_WARNING = "NVIDIA_API_KEY is not configured. Using local fallback.";
+const MISSING_KEY_WARNING =
+  "NVIDIA_API_KEY no está configurada. Usando fallback local.";
+
+function logRouteDev(event: string, details: Record<string, unknown>): void {
+  if (process.env.NODE_ENV !== "development") {
+    return;
+  }
+
+  console.info(`[generate-planet] ${event}`, details);
+}
 
 function safeWarning(error: unknown): string {
   if (error instanceof Error) {
-    return `NVIDIA generation failed. Using local fallback. ${error.message}`;
+    return `La generación con NVIDIA falló. Usando fallback local. ${error.message}`;
   }
 
-  return "NVIDIA generation failed. Using local fallback.";
+  return "La generación con NVIDIA falló. Usando fallback local.";
 }
 
 function jsonResponse(body: GeneratePlanetResponse, status = 200): NextResponse<GeneratePlanetResponse> {
@@ -51,18 +60,19 @@ export async function POST(request: Request): Promise<NextResponse<GeneratePlane
   try {
     payload = await request.json();
   } catch {
-    return jsonResponse({ error: "Request body must be valid JSON." }, 400);
+    return jsonResponse({ error: "El cuerpo de la request debe ser JSON válido." }, 400);
   }
 
   const parsed = GeneratePlanetRequestSchema.safeParse(payload);
 
   if (!parsed.success) {
-    return jsonResponse({ error: "Invalid generate-planet request payload." }, 400);
+    return jsonResponse({ error: "Payload inválido para generar planeta." }, 400);
   }
 
   const fallbackPlanet = getFallbackPlanetForRequest(parsed.data);
 
   if (!isNvidiaConfigured()) {
+    logRouteDev("fallback", { source: "fallback", reason: "missing-api-key" });
     return jsonResponse({
       planet: fallbackPlanet,
       source: "fallback",
@@ -72,17 +82,23 @@ export async function POST(request: Request): Promise<NextResponse<GeneratePlane
 
   try {
     const planet = await getNvidiaPlanet(parsed.data);
+    logRouteDev("success", { source: "nvidia", action: parsed.data.action });
     return jsonResponse({ planet, source: "nvidia" });
   } catch (error) {
     try {
       const planet = PlanetSpecSchema.parse(fallbackPlanet);
+      logRouteDev("fallback", {
+        source: "fallback",
+        action: parsed.data.action,
+        reason: error instanceof Error ? error.message : "unknown"
+      });
       return jsonResponse({
         planet,
         source: "fallback",
         warning: safeWarning(error)
       });
     } catch {
-      return jsonResponse({ error: "Planet generation failed and no valid fallback was available." }, 502);
+      return jsonResponse({ error: "La generación falló y no hubo fallback local válido." }, 502);
     }
   }
 }

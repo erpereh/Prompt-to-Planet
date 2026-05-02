@@ -51,10 +51,10 @@ export function getFallbackPlanetForRequest(request: GeneratePlanetRequest): Pla
   return {
     ...request.currentSpec,
     seed: `${request.currentSpec.seed}-future-1000`,
-    mood: `${request.currentSpec.mood} after a thousand years`,
+    mood: `${request.currentSpec.mood} tras mil anios`,
     lore: {
       ...request.currentSpec.lore,
-      history: `${request.currentSpec.lore.history} Over the next 1000 years, local fallback simulation pushed the world into a stranger, more weathered version of itself.`
+      history: `${request.currentSpec.lore.history} Durante los siguientes 1000 anios, la simulacion fallback local empujo este mundo hacia una version mas extrana y erosionada de si mismo.`
     }
   };
 }

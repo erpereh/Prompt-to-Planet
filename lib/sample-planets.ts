@@ -5,7 +5,7 @@ export const samplePlanets = [
     name: "Virdis Thalassa",
     seed: "virdis-thalassa-ruins",
     type: "oceanic",
-    mood: "Haunted emerald storms over endless black water",
+    mood: "Tormentas esmeralda inquietantes sobre aguas negras sin fin",
     palette: {
       primary: "#1aa381",
       secondary: "#0b2f56",
@@ -41,33 +41,33 @@ export const samplePlanets = [
       }
     ],
     features: [
-      "green lightning storms",
-      "submerged alien ruins",
-      "tidal megafauna",
-      "obsidian archipelagos"
+      "tormentas de rayos verdes",
+      "ruinas alienigenas sumergidas",
+      "megafauna de marea",
+      "archipielagos de obsidiana"
     ],
     habitability: 64,
     dangerLevel: 48,
     lore: {
       shortDescription:
-        "A storm-wrapped ocean world where green lightning reveals ruins below the waves.",
+        "Un mundo oceanico cubierto de tormentas donde los rayos verdes revelan ruinas bajo las olas.",
       history:
-        "The planet was once mapped by an unknown maritime civilization. Their towers now stand under kilometers of water, waking only when the equatorial storms charge the sea with emerald light.",
-      species: ["reef-scribes", "glass eels", "storm manta colonies"],
+        "El planeta fue cartografiado por una civilizacion maritima desconocida. Sus torres permanecen bajo kilometros de agua y despiertan cuando las tormentas ecuatoriales cargan el mar con luz esmeralda.",
+      species: ["escribas de arrecife", "anguilas de cristal", "colonias de mantas de tormenta"],
       pointsOfInterest: [
         {
-          name: "The Drowned Meridian",
-          type: "ruin field",
+          name: "El Meridiano Ahogado",
+          type: "campo de ruinas",
           description:
-            "A straight line of black pylons visible during low-orbit lightning strikes.",
+            "Una linea recta de pilonos negros visible durante los relampagos de orbita baja.",
           latitude: 4,
           longitude: 118
         },
         {
-          name: "Choir Trench",
-          type: "abyssal habitat",
+          name: "Fosa del Coro",
+          type: "habitat abisal",
           description:
-            "A deep ocean trench where native life resonates like radio static.",
+            "Una fosa oceanica profunda donde la vida nativa resuena como estatica de radio.",
           latitude: -31,
           longitude: -42
         }
@@ -78,7 +78,7 @@ export const samplePlanets = [
     name: "Orias Veil",
     seed: "orias-veil-aurora",
     type: "ice",
-    mood: "Silent, ceremonial, and lit from below",
+    mood: "Silencioso, ceremonial e iluminado desde abajo",
     palette: {
       primary: "#e4f7ff",
       secondary: "#5a77d6",
@@ -121,33 +121,33 @@ export const samplePlanets = [
       }
     ],
     features: [
-      "purple auroras",
-      "underground cities",
-      "ice cathedral ranges",
-      "thermal vault gardens"
+      "auroras purpuras",
+      "ciudades subterraneas",
+      "cordilleras de catedrales de hielo",
+      "jardines termales bajo cupulas"
     ],
     habitability: 37,
     dangerLevel: 31,
     lore: {
       shortDescription:
-        "A frozen world with violet skies and a civilization glowing beneath the ice.",
+        "Un mundo congelado de cielos violetas con una civilizacion brillando bajo el hielo.",
       history:
-        "Surface life disappeared after a thousand-year winter. Its descendants built luminous caverns below the mantle ice, using aurora tides as both calendar and power grid.",
-      species: ["subglacial archivists", "lantern spores", "white-plate grazers"],
+        "La vida de superficie desaparecio tras un invierno milenario. Sus descendientes construyeron cavernas luminosas bajo el manto de hielo y usan las mareas de aurora como calendario y red energetica.",
+      species: ["archivistas subglaciales", "esporas linterna", "pastadores de placa blanca"],
       pointsOfInterest: [
         {
-          name: "The Belowlight Capital",
-          type: "underground city",
+          name: "Capital Bajoluz",
+          type: "ciudad subterranea",
           description:
-            "A tiered city visible through translucent ice during polar night.",
+            "Una ciudad escalonada visible a traves del hielo translucido durante la noche polar.",
           latitude: 67,
           longitude: -12
         },
         {
-          name: "Violet Crown",
-          type: "aurora belt",
+          name: "Corona Violeta",
+          type: "cinturon de aurora",
           description:
-            "A permanent aurora ring where navigation instruments become unreliable.",
+            "Un anillo de aurora permanente donde los instrumentos de navegacion se vuelven poco fiables.",
           latitude: 82,
           longitude: 74
         }
@@ -158,7 +158,7 @@ export const samplePlanets = [
     name: "Ferrum Pyra",
     seed: "ferrum-pyra-industry",
     type: "volcanic",
-    mood: "Brutal, productive, and burning through its own night",
+    mood: "Brutal, productivo y ardiendo durante su propia noche",
     palette: {
       primary: "#76170f",
       secondary: "#151113",
@@ -195,33 +195,33 @@ export const samplePlanets = [
       }
     ],
     features: [
-      "ash rain",
-      "mechanical cities",
-      "lava canals",
-      "orbital foundry scars"
+      "lluvia de ceniza",
+      "ciudades mecanicas",
+      "canales de lava",
+      "cicatrices de fundicion orbital"
     ],
     habitability: 9,
     dangerLevel: 93,
     lore: {
       shortDescription:
-        "A volcanic industrial planet where machine cities drink heat from open magma veins.",
+        "Un planeta volcanico industrial donde ciudades maquina beben calor de venas de magma abiertas.",
       history:
-        "Ferrum Pyra was converted into a forge-world after surveyors found a mantle rich in programmable metals. Its cities move slowly on rail continents, outrunning eruptions they deliberately trigger.",
-      species: ["iron clergy", "slag drones", "heat-tolerant lichen"],
+        "Ferrum Pyra fue convertido en mundo-forja tras descubrirse un manto rico en metales programables. Sus ciudades avanzan lentamente sobre continentes de railes, escapando de erupciones que ellas mismas provocan.",
+      species: ["clero de hierro", "drones de escoria", "liquen termorresistente"],
       pointsOfInterest: [
         {
-          name: "The Furnace Procession",
-          type: "mobile city",
+          name: "La Procesion del Horno",
+          type: "ciudad movil",
           description:
-            "A crawling metropolis surrounded by ash rain and defensive smelter towers.",
+            "Una metropolis reptante rodeada de lluvia de ceniza y torres de fundicion defensivas.",
           latitude: -8,
           longitude: 33
         },
         {
-          name: "Red Switchback",
-          type: "lava canal",
+          name: "Zigzag Rojo",
+          type: "canal de lava",
           description:
-            "An engineered river of lava feeding factories across the dusk hemisphere.",
+            "Un rio de lava disenado para alimentar fabricas a traves del hemisferio crepuscular.",
           latitude: 21,
           longitude: -101
         }
@@ -232,7 +232,7 @@ export const samplePlanets = [
     name: "Luma Verdant",
     seed: "luma-verdant-fractured-moon",
     type: "jungle",
-    mood: "Lush, fluorescent, and suspiciously engineered",
+    mood: "Frondoso, fluorescente y sospechosamente disenado",
     palette: {
       primary: "#24c86a",
       secondary: "#082f37",
@@ -271,33 +271,33 @@ export const samplePlanets = [
       }
     ],
     features: [
-      "bioluminescent jungles",
-      "fluorescent seas",
-      "fractured artificial moon",
-      "living signal towers"
+      "junglas bioluminiscentes",
+      "mares fluorescentes",
+      "luna artificial fracturada",
+      "torres de senal vivientes"
     ],
     habitability: 72,
     dangerLevel: 57,
     lore: {
       shortDescription:
-        "A jungle planet glowing with fluorescent seas under the debris of an artificial moon.",
+        "Un planeta selvatico que brilla con mares fluorescentes bajo los restos de una luna artificial.",
       history:
-        "The moon above Luma Verdant was built, not born. When it fractured, its fragments seeded the planet with engineered spores that now pulse in continent-scale patterns.",
-      species: ["orchid navigators", "mirror beetles", "reef-root leviathans"],
+        "La luna sobre Luma Verdant fue construida, no nacida. Al fracturarse, sus fragmentos sembraron el planeta con esporas disenadas que ahora pulsan en patrones de escala continental.",
+      species: ["navegantes orquidea", "escarabajos espejo", "leviatanes raiz-arrecife"],
       pointsOfInterest: [
         {
-          name: "The Singing Canopy",
-          type: "biotic transmitter",
+          name: "El Dosel Cantor",
+          type: "transmisor biotico",
           description:
-            "A forest that broadcasts harmonic pulses into the broken moon's debris.",
+            "Un bosque que emite pulsos armonicos hacia los restos de la luna rota.",
           latitude: 12,
           longitude: 146
         },
         {
-          name: "Fluor Sea",
-          type: "glowing ocean",
+          name: "Mar Fluor",
+          type: "oceano brillante",
           description:
-            "A bright cyan ocean whose tides form symbols visible from orbit.",
+            "Un oceano cian brillante cuyas mareas forman simbolos visibles desde la orbita.",
           latitude: -19,
           longitude: -68
         }

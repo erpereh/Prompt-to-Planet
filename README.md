@@ -1,44 +1,59 @@
 # Prompt-to-Planet
 
-Procedural 3D planet generator built with Next.js App Router, TypeScript,
-Tailwind CSS, React Three Fiber, Drei, Zustand and Zod.
+Generador procedural de planetas 3D construido con Next.js App Router,
+TypeScript, Tailwind CSS, React Three Fiber, Drei, Zustand y Zod.
 
-Phase 2 adds NVIDIA NIM generation through a server-side API route. The
-renderer still works with local sample planets when NVIDIA is not configured.
+La Fase 2 anade generacion con NVIDIA NIM mediante una API route server-side.
+El renderer sigue funcionando con planetas locales si NVIDIA no esta configurado
+o si el modelo devuelve una respuesta invalida.
 
-## Environment
+## Entorno
 
-Create `.env.local` in the project root:
+Crea `.env.local` en la raiz del proyecto:
 
 ```env
-NVIDIA_API_KEY=MI_API_KEY
-NVIDIA_MODEL=minimaxai/minimax-m2.7
+NVIDIA_API_KEY=MIKEY
 NVIDIA_BASE_URL=https://integrate.api.nvidia.com/v1
+NVIDIA_MODEL=minimaxai/minimax-m2.7
+NVIDIA_TIMEOUT_MS=60000
+NVIDIA_MAX_TOKENS=2500
+NVIDIA_TEMPERATURE=0.3
 
-# Optional future documentation only. Not used by the app yet.
+# Opcional para alinear el timeout del cliente con el backend + 5000 ms.
+# NEXT_PUBLIC_GENERATE_TIMEOUT_MS=65000
+
+# Documentacion futura opcional. La app todavia no lo usa.
 # NVIDIA_FALLBACK_MODEL=z-ai/glm4.7
 ```
 
-Get an NVIDIA API key from the NVIDIA API catalog / NIM integration flow and
-store it only in `.env.local`. Do not expose it with `NEXT_PUBLIC_`.
+Consigue la API key desde el catalogo de NVIDIA / flujo de integracion NIM y
+guardala solo en `.env.local`. No la expongas nunca con `NEXT_PUBLIC_`.
 
-The key is used only by `app/api/generate-planet/route.ts` via server-side code
-in `lib/nvidia.ts`. Client components call `/api/generate-planet`; they never
-receive or read the API key.
+La key se usa solo en backend desde `app/api/generate-planet/route.ts` y
+`lib/nvidia.ts`. Los componentes cliente llaman a `/api/generate-planet`; nunca
+leen ni reciben la API key.
 
-If `NVIDIA_API_KEY` is missing, the API route returns a valid local fallback
-planet with `source: "fallback"` and a warning so the demo remains usable.
+MiniMax M2.7 puede tardar cerca de 90 segundos. Si ves timeouts con
+`NVIDIA_TIMEOUT_MS=60000`, usa:
 
-## Run
+```env
+NVIDIA_TIMEOUT_MS=90000
+NEXT_PUBLIC_GENERATE_TIMEOUT_MS=95000
+```
+
+Si `NVIDIA_API_KEY` falta, la API route devuelve un planeta local valido con
+`source: "fallback"` y un warning para que la demo siga usable.
+
+## Ejecutar
 
 ```powershell
 npm.cmd install
 npm.cmd run dev
 ```
 
-Open http://localhost:3000.
+Abre http://localhost:3000.
 
-## Verify
+## Verificar
 
 ```powershell
 npm.cmd run test
@@ -46,5 +61,5 @@ npm.cmd run lint
 npm.cmd run build
 ```
 
-Use `npm.cmd` on Windows because PowerShell execution policy may block
-`npm.ps1`.
+Usa `npm.cmd` en Windows porque la politica de ejecucion de PowerShell puede
+bloquear `npm.ps1`.

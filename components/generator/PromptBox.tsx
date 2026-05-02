@@ -20,19 +20,19 @@ export function PromptBox() {
         </div>
         <div>
           <h2 className="font-[var(--font-display)] text-xl font-semibold text-white">
-            Generate with NVIDIA
+            Generar con NVIDIA
           </h2>
-          <p className="text-sm text-slate-300">Server-side NIM with local fallback.</p>
+          <p className="text-sm text-slate-300">NIM en servidor con fallback local.</p>
         </div>
       </div>
 
       <label className="mb-2 block text-sm font-semibold uppercase tracking-[0.18em] text-cyan-100/80">
-        Describe your planet...
+        Describe tu planeta...
       </label>
       <textarea
         value={prompt}
         onChange={(event) => setPrompt(event.target.value)}
-        placeholder="Example: volcanic industrial planet with ash rain"
+        placeholder="Ejemplo: planeta volcánico industrial con lluvia de ceniza"
         className="min-h-32 w-full resize-none rounded-2xl border border-cyan-200/15 bg-black/35 px-4 py-3 text-base text-white placeholder:text-slate-500"
       />
 
@@ -45,7 +45,7 @@ export function PromptBox() {
         className="mt-3 flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl border border-lime-200/25 bg-lime-300/15 px-4 py-3 font-bold text-lime-100 transition hover:bg-lime-300/25 disabled:cursor-not-allowed disabled:opacity-60"
       >
         <Sparkles size={18} aria-hidden="true" />
-        Generate Planet
+        Generar planeta
       </button>
 
       <div className="mt-4 grid gap-2">

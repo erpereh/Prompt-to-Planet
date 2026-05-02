@@ -143,7 +143,7 @@ export function PlanetMesh({ spec, quality, config }: PlanetMeshProps) {
       {!textures.detailed ? (
         <Html position={[0, -1.95, 0]} center>
           <div className="rounded-full border border-cyan-200/20 bg-black/55 px-3 py-1 text-xs font-semibold text-cyan-100 backdrop-blur-md">
-            Refining surface...
+            Refinando superficie...
           </div>
         </Html>
       ) : null}

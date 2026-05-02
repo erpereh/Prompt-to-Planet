@@ -13,7 +13,7 @@ export function PlanetGallery({ selectedSeed }: PlanetGalleryProps) {
   return (
     <section className="glass-panel rounded-[28px] p-4">
       <h2 className="font-[var(--font-display)] text-xl font-semibold text-white">
-        Sample planets
+        Planetas de ejemplo
       </h2>
       <div className="mt-3 grid gap-2">
         {samplePlanets.map((planet) => {

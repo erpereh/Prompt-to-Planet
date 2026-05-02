@@ -16,7 +16,7 @@ const PlanetScene = dynamic(
     ssr: false,
     loading: () => (
       <div className="glass-panel flex h-full min-h-[420px] items-center justify-center rounded-[28px] text-cyan-100">
-        Initializing WebGL renderer
+        Inicializando renderer WebGL
       </div>
     )
   }
@@ -35,14 +35,14 @@ export function PromptToPlanetApp() {
         <header className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
           <div>
             <p className="text-sm font-semibold uppercase tracking-[0.34em] text-cyan-200/80">
-              NVIDIA NIM PlanetSpec Renderer
+              Renderer PlanetSpec con NVIDIA NIM
             </p>
             <h1 className="font-[var(--font-display)] text-4xl font-bold tracking-normal text-white sm:text-6xl">
               Prompt-to-Planet
             </h1>
           </div>
           <div className="glass-panel rounded-2xl px-4 py-3 text-sm text-slate-200">
-            <span className="text-cyan-200">Phase 2:</span> NIM generation with local fallback
+            <span className="text-cyan-200">Fase 2:</span> generación NIM con fallback local
           </div>
         </header>
 

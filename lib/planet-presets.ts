@@ -4,24 +4,24 @@ import { samplePlanets } from "./sample-planets";
 
 export const examplePrompts = [
   {
-    label: "Emerald storm ocean",
-    prompt: "Oceanic planet with green lightning storms and alien ruins.",
+    label: "Oceano de tormentas esmeralda",
+    prompt: "Planeta oceanico con tormentas de rayos verdes y ruinas alienigenas.",
     seed: "virdis-thalassa-ruins"
   },
   {
-    label: "Violet frozen underworld",
-    prompt: "Frozen world with purple auroras and underground civilization.",
+    label: "Inframundo helado violeta",
+    prompt: "Mundo congelado con auroras purpuras y civilizacion subterranea.",
     seed: "orias-veil-aurora"
   },
   {
-    label: "Industrial volcano forge",
-    prompt: "Volcanic industrial planet with ash rain and mechanical cities.",
+    label: "Forja volcanica industrial",
+    prompt: "Planeta volcanico industrial con lluvia de ceniza y ciudades mecanicas.",
     seed: "ferrum-pyra-industry"
   },
   {
-    label: "Bioluminescent jungle moon",
+    label: "Jungla bioluminiscente lunar",
     prompt:
-      "Bioluminescent jungle planet with fluorescent seas and fractured artificial moon.",
+      "Planeta selvatico bioluminiscente con mares fluorescentes y una luna artificial fracturada.",
     seed: "luma-verdant-fractured-moon"
   }
 ] as const;
@@ -33,14 +33,23 @@ export function findPlanetBySeed(seed: string): PlanetSpec {
 export function pickPlanetForPrompt(prompt: string): PlanetSpec {
   const normalized = prompt.toLowerCase();
 
-  if (normalized.includes("ice") || normalized.includes("frozen")) {
+  if (
+    normalized.includes("ice") ||
+    normalized.includes("frozen") ||
+    normalized.includes("hielo") ||
+    normalized.includes("helado") ||
+    normalized.includes("congelado")
+  ) {
     return findPlanetBySeed("orias-veil-aurora");
   }
 
   if (
     normalized.includes("volcanic") ||
     normalized.includes("lava") ||
-    normalized.includes("industrial")
+    normalized.includes("industrial") ||
+    normalized.includes("volcanico") ||
+    normalized.includes("volcánico") ||
+    normalized.includes("ceniza")
   ) {
     return findPlanetBySeed("ferrum-pyra-industry");
   }
@@ -48,7 +57,10 @@ export function pickPlanetForPrompt(prompt: string): PlanetSpec {
   if (
     normalized.includes("jungle") ||
     normalized.includes("bioluminescent") ||
-    normalized.includes("fluorescent")
+    normalized.includes("fluorescent") ||
+    normalized.includes("selva") ||
+    normalized.includes("jungla") ||
+    normalized.includes("bioluminiscente")
   ) {
     return findPlanetBySeed("luma-verdant-fractured-moon");
   }
@@ -56,7 +68,11 @@ export function pickPlanetForPrompt(prompt: string): PlanetSpec {
   if (
     normalized.includes("ocean") ||
     normalized.includes("storm") ||
-    normalized.includes("ruin")
+    normalized.includes("ruin") ||
+    normalized.includes("oceano") ||
+    normalized.includes("océano") ||
+    normalized.includes("tormenta") ||
+    normalized.includes("ruina")
   ) {
     return findPlanetBySeed("virdis-thalassa-ruins");
   }

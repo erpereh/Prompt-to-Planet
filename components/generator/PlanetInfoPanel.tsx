@@ -48,13 +48,13 @@ export function PlanetInfoPanel({ planet, status }: PlanetInfoPanelProps) {
       <StoreMessages />
 
       <div className="mt-5 grid gap-4">
-        <StatBar label="Habitability" value={planet.habitability} tone="safe" />
-        <StatBar label="Danger level" value={planet.dangerLevel} tone="danger" />
+        <StatBar label="Habitabilidad" value={planet.habitability} tone="safe" />
+        <StatBar label="Nivel de peligro" value={planet.dangerLevel} tone="danger" />
       </div>
 
       <div className="mt-5">
         <h3 className="text-sm font-bold uppercase tracking-[0.22em] text-slate-400">
-          Features
+          Rasgos
         </h3>
         <div className="mt-2 flex flex-wrap gap-2">
           {planet.features.map((feature) => (
@@ -71,7 +71,7 @@ export function PlanetInfoPanel({ planet, status }: PlanetInfoPanelProps) {
       <div className="mt-5 space-y-4 text-slate-300">
         <section>
           <h3 className="text-sm font-bold uppercase tracking-[0.22em] text-slate-400">
-            Lore
+            Historia
           </h3>
           <p className="mt-2 text-slate-100">{planet.lore.shortDescription}</p>
           <p className="mt-2 leading-relaxed">{planet.lore.history}</p>
@@ -79,7 +79,7 @@ export function PlanetInfoPanel({ planet, status }: PlanetInfoPanelProps) {
 
         <section>
           <h3 className="text-sm font-bold uppercase tracking-[0.22em] text-slate-400">
-            Species
+            Especies
           </h3>
           <ul className="mt-2 grid gap-1">
             {planet.lore.species.map((species) => (
@@ -92,7 +92,7 @@ export function PlanetInfoPanel({ planet, status }: PlanetInfoPanelProps) {
 
         <section>
           <h3 className="text-sm font-bold uppercase tracking-[0.22em] text-slate-400">
-            Points of interest
+            Puntos de interés
           </h3>
           <div className="mt-2 grid gap-3">
             {planet.lore.pointsOfInterest.map((point) => (
