@@ -1,0 +1,222 @@
+Quiero que implementes la FASE 2 de “Prompt-to-Planet”: integración con NVIDIA NIM.
+
+Contexto:
+La fase 1 ya debería tener un renderer 3D bonito usando PlanetSpec hardcodeados. Ahora quiero que el input del usuario llame a una API route server-side que use NVIDIA NIM para convertir el prompt en un PlanetSpec JSON validado con Zod.
+
+Regla principal:
+La API key de NVIDIA NUNCA debe ir al cliente. Todo debe pasar por una API route de Next.js.
+
+Stack esperado:
+- Next.js App Router
+- TypeScript
+- Zod
+- React Three Fiber ya existente
+- NVIDIA NIM vía endpoint compatible con chat completions
+
+Variables de entorno:
+NVIDIA_API_KEY=
+NVIDIA_MODEL=
+NVIDIA_BASE_URL=https://integrate.api.nvidia.com/v1
+
+Tareas:
+
+1. Crear lib/nvidia.ts
+Debe incluir:
+- función generatePlanetSpec(prompt: string)
+- función evolvePlanetSpec(spec: PlanetSpec, action: "future" | "hostile" | "beautiful" | "remix", extraPrompt?: string)
+- llamada HTTP server-side a `${NVIDIA_BASE_URL}/chat/completions`
+- Authorization: Bearer ${NVIDIA_API_KEY}
+- modelo desde NVIDIA_MODEL
+- temperatura razonable para creatividad
+- manejo de errores
+- extracción robusta de JSON aunque el modelo devuelva texto accidental alrededor
+- validación final con Zod usando PlanetSpecSchema
+
+2. Crear o actualizar app/api/generate-planet/route.ts
+Debe:
+- aceptar POST JSON
+- soportar payloads:
+  a) { action: "generate", prompt: string }
+  b) { action: "remix", prompt?: string, currentSpec: PlanetSpec }
+  c) { action: "hostile", currentSpec: PlanetSpec }
+  d) { action: "beautiful", currentSpec: PlanetSpec }
+  e) { action: "future", currentSpec: PlanetSpec }
+- devolver { planet: PlanetSpec }
+- devolver errores controlados con status apropiado
+- nunca filtrar variables de entorno en la respuesta
+
+3. Actualizar UI
+- El botón Generate Planet debe llamar a /api/generate-planet con action generate.
+- Remix debe llamar con action remix.
+- More hostile debe llamar con action hostile.
+- More beautiful debe llamar con action beautiful.
+- Simulate 1000 years debe llamar con action future.
+- Mantén loading states bonitos.
+- Si la API falla, muestra error amigable y permite volver a sample planets.
+
+4. Insertar estos prompts internos en lib/nvidia.ts como constantes.
+No deben mostrarse en la UI.
+
+PROMPT 1 — PLANET_GENERATION_SYSTEM_PROMPT:
+
+You are a worldbuilding engine for a 3D procedural planet generator.
+
+Your job is to transform the user's creative planet prompt into a strict JSON object that matches the PlanetSpec schema.
+
+Rules:
+- Return ONLY valid JSON.
+- Do not use markdown.
+- Do not include comments.
+- Do not include explanations.
+- All colors must be valid hex colors.
+- Numbers must stay inside the required ranges.
+- Generate a short, memorable planet name.
+- Generate a deterministic-looking seed string.
+- Max 3 moons.
+- Max 5 points of interest.
+- The JSON must be visually useful for a procedural 3D renderer.
+- The palette should be cinematic and coherent.
+- Terrain values should reflect the planet type.
+- The lore should be imaginative but concise.
+- If the user prompt is vague, make creative assumptions.
+
+PlanetSpec schema:
+
+{
+  "name": "string",
+  "seed": "string",
+  "type": "oceanic | volcanic | ice | desert | jungle | gas | toxic | mechanical | crystal",
+  "mood": "string",
+  "palette": {
+    "primary": "hex",
+    "secondary": "hex",
+    "accent": "hex",
+    "atmosphere": "hex",
+    "ocean": "hex optional",
+    "clouds": "hex optional"
+  },
+  "terrain": {
+    "landRatio": 0-1,
+    "mountainIntensity": 0-1,
+    "craterDensity": 0-1,
+    "noiseScale": 0.5-8
+  },
+  "ocean": {
+    "enabled": boolean,
+    "type": "water | lava | toxic | glowing_ocean | ice",
+    "coverage": 0-1
+  },
+  "clouds": {
+    "enabled": boolean,
+    "density": 0-1,
+    "speed": 0-1
+  },
+  "rings": {
+    "enabled": boolean,
+    "color": "hex optional",
+    "density": 0-1 optional
+  },
+  "moons": [
+    {
+      "name": "string",
+      "size": 0.05-0.5,
+      "distance": 2-6,
+      "broken": boolean optional
+    }
+  ],
+  "features": ["string"],
+  "habitability": 0-100,
+  "dangerLevel": 0-100,
+  "lore": {
+    "shortDescription": "string",
+    "history": "string",
+    "species": ["string"],
+    "pointsOfInterest": [
+      {
+        "name": "string",
+        "type": "string",
+        "description": "string",
+        "latitude": -90 to 90,
+        "longitude": -180 to 180
+      }
+    ]
+  }
+}
+
+PROMPT 2 — SIMULATE_1000_YEARS_PROMPT:
+
+You are simulating the future evolution of a fictional procedural planet.
+
+Given the current PlanetSpec JSON, create a new PlanetSpec representing the same planet 1000 years later.
+
+Rules:
+- Return ONLY valid JSON.
+- Keep the same planet identity but evolve its state.
+- The result must still match the PlanetSpec schema.
+- Change visual parameters if the history implies climate change, war, terraforming, collapse, alien influence, industrialization, ecological recovery, or catastrophe.
+- Update lore.history to explain what happened during the 1000 years.
+- Update features, habitability, dangerLevel, pointsOfInterest, species, moons or rings only if narratively justified.
+- Preserve the seed but append "-future-1000".
+
+PROMPT 3 — MORE_HOSTILE_PROMPT:
+
+Transform this planet into a more hostile, dangerous, cinematic version of itself.
+
+Rules:
+- Return ONLY valid JSON.
+- Keep the same general identity and name style.
+- Increase dangerLevel.
+- Usually decrease habitability unless the concept suggests otherwise.
+- Make colors, weather, terrain, lore and points of interest more threatening.
+- Keep the JSON valid according to PlanetSpec.
+
+PROMPT 4 — MORE_BEAUTIFUL_PROMPT:
+
+Transform this planet into a more beautiful, awe-inspiring, cinematic version of itself.
+
+Rules:
+- Return ONLY valid JSON.
+- Keep the same general identity and name style.
+- Improve palette harmony.
+- Add more visually spectacular features.
+- Do not necessarily make it safer; beauty can still be dangerous.
+- Keep the JSON valid according to PlanetSpec.
+
+PROMPT 5 — REMIX_PROMPT:
+
+Remix this fictional procedural planet according to the user's new direction.
+
+Rules:
+- Return ONLY valid JSON.
+- Preserve the core identity if possible, but adapt the world to the user's requested change.
+- Update visual parameters, lore, features, dangerLevel and habitability when appropriate.
+- Keep the JSON valid according to PlanetSpec.
+- Preserve the seed but append a short remix suffix.
+
+5. JSON robustness
+Implementa una utilidad para:
+- extraer JSON desde string
+- eliminar markdown fences si aparecen
+- parsear
+- validar con Zod
+- si falla, devolver un error útil
+No hagas una segunda llamada de reparación todavía salvo que sea simple y segura.
+
+6. README
+Actualizar README con:
+- variables de entorno
+- cómo conseguir/configurar NVIDIA_API_KEY
+- ejemplo de .env.local
+- advertencia de que NVIDIA se usa solo desde backend
+- cómo ejecutar
+
+7. Calidad
+- No rompas los sample planets.
+- Mantén fallback local si no hay NVIDIA_API_KEY.
+- Si NVIDIA_API_KEY no existe, la API route debe devolver un error claro o usar sample fallback, pero no debe crashear.
+- Ejecuta build/lint si el proyecto lo permite.
+
+Entrega:
+- Implementa la fase 2.
+- Resume archivos modificados.
+- Explica cómo probar generation, hostile, beautiful, future y remix.

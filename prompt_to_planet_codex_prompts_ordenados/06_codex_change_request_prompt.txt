@@ -1,0 +1,33 @@
+Quiero hacer un cambio en “Prompt-to-Planet”.
+
+Cambio deseado:
+[DESCRIBE AQUÍ LO QUE QUIERES CAMBIAR O AÑADIR]
+
+Reglas:
+1. Antes de modificar, inspecciona el repo y localiza los archivos relevantes.
+2. Propón un plan corto.
+3. Haz cambios pequeños y modulares.
+4. No rompas PlanetSpec ni su validación con Zod.
+5. No expongas NVIDIA_API_KEY al frontend.
+6. No elimines fallbacks ni sample planets.
+7. Mantén la estética sci-fi premium.
+8. Mantén la app divertida y vistosa.
+9. Si hay varias formas de hacerlo, elige la más simple que conserve buena arquitectura.
+10. Ejecuta build/lint/test si aplica.
+
+Contexto del proyecto:
+- Next.js App Router
+- TypeScript
+- Tailwind
+- React Three Fiber
+- Drei
+- Zustand
+- Zod
+- NVIDIA NIM desde API route server-side
+- Planetas procedurales, no imágenes externas
+
+Al terminar:
+- Resume qué cambiaste.
+- Lista archivos tocados.
+- Lista comandos ejecutados y resultados.
+- Indica cualquier limitación.

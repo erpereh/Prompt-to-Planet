@@ -1,0 +1,40 @@
+/find-skills
+
+Quiero preparar un proyecto llamado “Prompt-to-Planet”. Antes de escribir código, usa la skill /find-skills de skills.sh únicamente para buscar skills útiles para este proyecto.
+
+Contexto del proyecto:
+- App web vistosa y divertida.
+- Next.js App Router + TypeScript + Tailwind.
+- React Three Fiber / Three.js / Drei para planetas 3D procedurales.
+- Zod para validar una especificación JSON del planeta.
+- Zustand para estado global.
+- NVIDIA NIM API gratuita/prototipo para convertir prompts de usuario en PlanetSpec JSON y lore.
+- El planeta debe renderizarse proceduralmente en frontend, no como imagen generada.
+- Primero construiremos un MVP visual con PlanetSpec hardcodeados.
+- Luego conectaremos NVIDIA desde una API route server-side.
+
+Tarea:
+1. Busca skills relevantes en skills.sh para este proyecto.
+2. Prioriza skills que ayuden con:
+   - Next.js / React / TypeScript.
+   - Three.js / React Three Fiber / shaders / canvas / WebGL.
+   - UI/UX visual premium.
+   - Integraciones API server-side.
+   - Validación con Zod y schemas JSON.
+   - Testing / debugging / refactorización.
+   - Buenas prácticas de repositorios para agentes.
+3. No inventes skills. Solo menciona skills que hayas encontrado mediante /find-skills.
+4. Para cada skill encontrada, dime:
+   - nombre exacto
+   - por qué sirve para Prompt-to-Planet
+   - cuándo usarla durante el proyecto
+   - posibles riesgos o límites
+5. Al final, propón un orden de uso de skills para las fases:
+   - fase 1: MVP visual sin API
+   - fase 2: integración NVIDIA
+   - fase 3: interacciones y galería
+   - fase 4: pulido, testing y README
+
+No modifiques archivos todavía.
+No escribas código todavía.
+Tu salida debe ser un plan práctico y accionable.

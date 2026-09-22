@@ -1,0 +1,86 @@
+Quiero implementar la FASE 3 de “Prompt-to-Planet”: interacciones divertidas, galería local y experiencia demo.
+
+Contexto:
+Ya existe un MVP visual con PlanetSpec y ya debería existir integración server-side con NVIDIA NIM mediante /api/generate-planet.
+
+Objetivo:
+Convertir la app en una experiencia más divertida y vistosa, no solo en un generador estático.
+
+Tareas principales:
+
+1. Acciones funcionales
+Asegúrate de que estos botones funcionen bien con loading, errores y estados:
+- Remix
+- More hostile
+- More beautiful
+- Simulate 1000 years
+- Save planet
+- Random example
+
+Comportamiento:
+- Remix: permite al usuario escribir una instrucción corta tipo “make it more cyberpunk” o usa una instrucción default si no escribe nada.
+- More hostile: transforma el planeta actual en versión más peligrosa.
+- More beautiful: transforma el planeta actual en versión más espectacular.
+- Simulate 1000 years: muestra una versión futura del mismo planeta.
+- Save planet: guarda en localStorage.
+- Random example: carga un sample o genera un sample prompt.
+
+2. Galería local
+Implementa PlanetGallery usando localStorage.
+Debe permitir:
+- ver planetas guardados
+- cargar planeta guardado
+- borrar planeta guardado
+- mostrar cards con name, type, mood, habitability, dangerLevel y features principales
+- estado empty bonito
+
+3. Points of Interest
+Mejora PointsOfInterest:
+- Representa markers sobre la esfera usando lat/lon.
+- Al hacer click, muestra nombre, tipo y descripción.
+- Si es complicado mapear perfectamente sobre esfera, haz una versión visual simple pero estable.
+- No rompas la performance.
+
+4. Photo Mode
+Añade un modo foto básico:
+- botón “Photo mode”
+- oculta paneles o reduce UI
+- botón “Download snapshot” si es viable con Canvas
+- si descargar imagen complica demasiado por WebGL/cors, deja el modo foto visual funcionando y documenta la limitación
+
+5. Loading cinematográfico
+Mejora GenerationLoader con mensajes rotativos:
+- Synthesizing atmosphere...
+- Carving continents...
+- Spawning moons...
+- Writing planetary history...
+- Calibrating orbital storms...
+- Mapping alien ruins...
+
+6. UX visual
+- Añade microanimaciones.
+- Evita pantallas vacías.
+- Mantén estética sci-fi premium.
+- Haz que la demo se entienda sin explicación.
+
+7. Estado global
+Revisa planet-store:
+- currentPlanet
+- savedPlanets
+- isGenerating
+- error
+- selectedPointOfInterest
+- photoMode
+- actions claras
+
+8. Calidad
+- Mantén tipos estrictos.
+- No añadas dependencias grandes si no son necesarias.
+- No reescribas la arquitectura.
+- Prueba build/lint si es posible.
+
+Entrega:
+- Implementa la fase 3.
+- Resume cambios.
+- Explica cómo probar cada interacción.
+- Enumera limitaciones conocidas.

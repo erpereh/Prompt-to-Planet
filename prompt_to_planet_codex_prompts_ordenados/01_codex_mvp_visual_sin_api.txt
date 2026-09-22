@@ -1,0 +1,196 @@
+Quiero que construyas la FASE 1 del proyecto “Prompt-to-Planet”.
+
+Objetivo de esta fase:
+Crear una app web visualmente potente donde se renderizan planetas 3D procedurales a partir de PlanetSpec hardcodeados. Todavía NO conectes NVIDIA. Todavía NO llames a ninguna API externa. Primero quiero que el renderer y la experiencia visual funcionen muy bien con datos locales.
+
+Antes de modificar código:
+1. Inspecciona el repositorio.
+2. Si el proyecto no existe, créalo con Next.js App Router, TypeScript y Tailwind.
+3. Si ya existe, respeta la estructura actual y evita reescrituras innecesarias.
+4. Crea o actualiza un archivo AGENTS.md con instrucciones breves para agentes: comandos, estilo, estructura, restricciones y criterios de calidad.
+5. Dame un plan corto de implementación antes de tocar muchos archivos.
+
+Stack obligatorio:
+- Next.js App Router
+- TypeScript
+- Tailwind CSS
+- React Three Fiber
+- Drei
+- Three.js
+- Zustand
+- Zod
+- Sin base de datos
+- Sin API externa
+- Sin autenticación
+
+Estructura deseada:
+app/
+  page.tsx
+  layout.tsx
+  globals.css
+components/
+  generator/
+    PromptBox.tsx
+    GenerationLoader.tsx
+    PlanetInfoPanel.tsx
+    PlanetActions.tsx
+  planet/
+    PlanetScene.tsx
+    PlanetMesh.tsx
+    Atmosphere.tsx
+    CloudLayer.tsx
+    StarField.tsx
+    MoonSystem.tsx
+    RingSystem.tsx
+    PointsOfInterest.tsx
+  gallery/
+    PlanetGallery.tsx
+lib/
+  planet-schema.ts
+  planet-presets.ts
+  sample-planets.ts
+  procedural/
+    noise.ts
+    colors.ts
+    seed.ts
+    texture.ts
+store/
+  planet-store.ts
+types/
+  planet.ts
+
+PlanetSpec:
+Define tipos TypeScript y un schema Zod para esta estructura:
+
+{
+  name: string,
+  seed: string,
+  type: "oceanic" | "volcanic" | "ice" | "desert" | "jungle" | "gas" | "toxic" | "mechanical" | "crystal",
+  mood: string,
+  palette: {
+    primary: string,
+    secondary: string,
+    accent: string,
+    atmosphere: string,
+    ocean?: string,
+    clouds?: string
+  },
+  terrain: {
+    landRatio: number between 0 and 1,
+    mountainIntensity: number between 0 and 1,
+    craterDensity: number between 0 and 1,
+    noiseScale: number between 0.5 and 8
+  },
+  ocean: {
+    enabled: boolean,
+    type: "water" | "lava" | "toxic" | "glowing_ocean" | "ice",
+    coverage: number between 0 and 1
+  },
+  clouds: {
+    enabled: boolean,
+    density: number between 0 and 1,
+    speed: number between 0 and 1
+  },
+  rings: {
+    enabled: boolean,
+    color?: string,
+    density?: number between 0 and 1
+  },
+  moons: array of {
+    name: string,
+    size: number between 0.05 and 0.5,
+    distance: number between 2 and 6,
+    broken?: boolean
+  },
+  features: string[],
+  habitability: number between 0 and 100,
+  dangerLevel: number between 0 and 100,
+  lore: {
+    shortDescription: string,
+    history: string,
+    species: string[],
+    pointsOfInterest: array of {
+      name: string,
+      type: string,
+      description: string,
+      latitude: number between -90 and 90,
+      longitude: number between -180 and 180
+    }
+  }
+}
+
+Sample planets:
+Crea al menos 4 PlanetSpec hardcodeados:
+1. Oceanic planet with green lightning storms and alien ruins.
+2. Frozen world with purple auroras and underground civilization.
+3. Volcanic industrial planet with ash rain and mechanical cities.
+4. Bioluminescent jungle planet with fluorescent seas and fractured artificial moon.
+
+UI requerida:
+- Estética sci-fi premium.
+- Fondo oscuro espacial.
+- Paneles tipo glassmorphism.
+- Input visual “Describe your planet…”, aunque en esta fase no llame a API.
+- Prompts de ejemplo clicables que carguen los sample planets.
+- Botón “Generate Planet” que por ahora escoja un sample planet coherente o random.
+- Panel lateral con name, type, mood, habitability, dangerLevel, features, lore.shortDescription, history, species y pointsOfInterest.
+- Botones visibles pero con funcionalidad mock si hace falta: Remix, More hostile, More beautiful, Simulate 1000 years, Save planet, Random example.
+
+Renderer 3D requerido:
+- Canvas con React Three Fiber.
+- OrbitControls.
+- Iluminación direccional.
+- StarField procedural.
+- PlanetMesh.
+- Atmosphere.
+- CloudLayer si clouds.enabled.
+- MoonSystem si moons.length > 0.
+- RingSystem si rings.enabled.
+- PointsOfInterest opcional si no complica demasiado.
+
+PlanetMesh:
+- Renderiza una esfera.
+- Usa textura procedural creada en canvas o lógica similar.
+- Usa seed + ruido simple para generar continentes y océanos.
+- landRatio y terrain.noiseScale deben influir visualmente.
+- palette.primary, secondary, accent y ocean deben influir en el color.
+- El planeta rota lentamente.
+- Debe verse bien, no solo como una esfera plana.
+
+Atmosphere:
+- Esfera ligeramente mayor que el planeta.
+- Material transparente.
+- Color desde palette.atmosphere.
+- Glow visual si es posible.
+
+CloudLayer:
+- Esfera ligeramente mayor.
+- Transparente.
+- Textura procedural de nubes.
+- Rotación independiente.
+- Densidad basada en clouds.density.
+
+Moons:
+- Lunas orbitando.
+- Si broken = true, representar fragmentos pequeños alrededor.
+
+Rings:
+- Anillo plano alrededor del planeta.
+- Color desde rings.color.
+- Transparente.
+- Densidad visual basada en rings.density.
+
+Calidad:
+- Código modular.
+- Tipos estrictos.
+- Evita any.
+- Manejo básico de errores.
+- Componentes pequeños.
+- No añadas dependencias innecesarias.
+- Comprueba que npm run build o el comando equivalente no falla.
+
+Entrega:
+- Implementa la fase 1.
+- Al final resume qué archivos creaste/modificaste.
+- Indica cómo ejecutar la app.
+- Indica qué queda pendiente para la fase 2: NVIDIA API.

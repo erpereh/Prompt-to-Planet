@@ -1,0 +1,33 @@
+Necesito que diagnostiques y arregles este problema en “Prompt-to-Planet”.
+
+Problema observado:
+[PEGA AQUÍ EL ERROR, STACK TRACE, CAPTURA DESCRITA O COMPORTAMIENTO]
+
+Reglas:
+1. No reescribas toda la app.
+2. No cambies arquitectura sin necesidad.
+3. Primero inspecciona los archivos relacionados.
+4. Reproduce el fallo si puedes con npm run dev, npm run build, npm run lint o npm test según aplique.
+5. Identifica la causa raíz.
+6. Propón un plan corto.
+7. Aplica el fix mínimo y limpio.
+8. Añade o actualiza tests solo si ayuda a evitar regresión.
+9. No expongas NVIDIA_API_KEY ni muevas llamadas de NVIDIA al cliente.
+10. Mantén PlanetSpec validado con Zod.
+
+Contexto técnico:
+- Next.js App Router
+- TypeScript
+- Tailwind
+- React Three Fiber
+- Drei
+- Zustand
+- Zod
+- NVIDIA NIM server-side en /api/generate-planet
+- Renderer procedural basado en PlanetSpec
+
+Al terminar:
+- Resume causa raíz.
+- Resume cambios realizados.
+- Lista comandos ejecutados y resultados.
+- Dime si queda algo pendiente.
